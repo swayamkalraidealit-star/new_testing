@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>VoicePilot SDK - Call Tester</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="wave-path" d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18Z" fill="#3b82f6"/>
+              <path class="wave-path" d="M12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12C14 13.1046 13.1046 14 12 14Z" fill="#3b82f6"/>
+            </svg>
+            <h1>VoicePilot SDK v1.1.0</h1>
+          </div>
+          <p class="subtitle">Autonomous Voice Agent <span class="badge badge-success">Smart Barge-in</span></p>
+        </div>
+        
+        <div class="config-section">
+          <h3>Authentication</h3>
+          <div class="form-group">
+            <label for="apiKey">API Key / Session Token</label>
+            <input type="password" id="apiKey" placeholder="sk_platform_... or sess_..." />
+            <span class="field-hint">Your permanent key or 5-min scoped token</span>
+          </div>
+
+          <h3>Target Configuration</h3>
+          <div class="form-group">
+            <label for="agentId">Agent ID</label>
+            <input type="text" id="agentId" placeholder="agent_xyz123" />
+          </div>
+        </div>
+
+        <div class="call-controls">
+          <button id="btnConnect" class="btn btn-primary" onclick="window.connectCall()">
+            <span class="btn-icon">▶</span> Connect Session
+          </button>
+          <button id="btnDisconnect" class="btn btn-danger" onclick="window.disconnectCall()" disabled>
+            <span class="btn-icon">⏹</span> End Session
+          </button>
+        </div>
+
+        <div class="status-indicator">
+          <div class="dot" id="statusDot"></div>
+          <span id="statusText">Disconnected</span>
+        </div>
+
+        <div id="micStatusArea" class="active-mic" style="display: none;">
+          <div class="mic-pulse"></div>
+          <span id="micStatusText">Microphone Active</span>
+          <div class="form-group-inline" style="margin-left: auto;">
+            <label for="muteWhileSpeaking" class="mute-label">Auto-Mute</label>
+            <input type="checkbox" id="muteWhileSpeaking" checked />
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="main-header">
+          <h2>Active Session <span class="badge" id="latencyBadge">0ms</span></h2>
+        </header>
+
+        <div class="chat-container" id="chatContainer">
+          <div class="welcome-message">
+             <h3>Ready to start testing?</h3>
+             <p>Enter your configuration on the left and connect to the agent.</p>
+          </div>
+        </div>
+
+        <div class="manual-input-area">
+          <input type="text" id="manualInput" placeholder="Type a message to test connectivity..." disabled />
+          <button id="btnSendManual" class="btn btn-primary" onclick="window.sendManualText()" disabled>Send</button>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
